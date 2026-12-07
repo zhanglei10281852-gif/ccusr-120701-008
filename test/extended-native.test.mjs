@@ -66,3 +66,17 @@ test('旧线路回包可在新接点信号稳定后到达，但来源不随接�
  w.enable({at:1176,station:'ring',...moved,drive:'cross',until:1230});
  const delayed=w.read(1200);assert.ok(delayed.chunks.length>0);assert.ok(delayed.chunks.every(c=>c.revision===2&&c.emission.revision===1));
 });
+
+test('现场位时长同时约束慢线的命令和返回',()=>{
+ const b=new Bus(load('bench.json')),config=load('relay-walk.json');
+ Object.assign(config.jacks['splice-R'].ring,{bit_us:365,latency_us:410});
+ const relay=new LineRelay(b,config);
+ const r=relay.move({at:1120,jack:'splice-R',witness:'locked-contact'});
+ const m=relay.measure({at:1139,station:'ring',drive:'straight'});
+ const slot=Math.ceil(((m.lastEdge_us-m.firstEdge_us)/32*10+(m.firstEdge_us-m.at*1000))/1000);
+ assert.equal(slot,5);
+ relay.enable({at:1140,station:'ring',...r,drive:'straight',until:1240});
+ const tx=relay.send({station:'ring',at:1140,hex:ringQuery,release:1157,revision:r.revision});
+ assert.equal(tx.end,1165);
+ assert.equal(relay.read(1230).chunks[0].at,1184);
+});
