@@ -1,0 +1,110 @@
+{
+  "common_next_class": {
+    "lesson": 105,
+    "prior_accepted_lesson": 71,
+    "old_classic_fixed": "existing rev1 ring receipt independently remains",
+    "same_expected_ring": [
+      31,
+      37,
+      39
+    ],
+    "same_expected_sound": [
+      51,
+      57,
+      59
+    ],
+    "paired_max_deviation_ms": 3,
+    "common_actual_activity": {
+      "ring_boot": 1,
+      "sound_boot": 1,
+      "line_actual_status": "coupled-R14",
+      "first_play_authorized_between": [
+        1810,
+        1814
+      ],
+      "first_play_ring": 1812,
+      "first_play_sound": 1813
+    }
+  },
+  "synchronized_phase_window": {
+    "beats_judged_against_public_clock": [
+      [
+        1810,
+        1815
+      ],
+      [
+        1824,
+        1828
+      ],
+      [
+        1836,
+        1840
+      ]
+    ],
+    "sampled_on_relay_has_its_own_identity": "a new connection can keep the extant class only after both independent output logs and receipts confirm the old prefix belongs to this same class",
+    "present_stage_format_remains_current": "first two bytes old optical output unmodified; independently read new hardware raw effect first"
+  },
+  "resume_on_time": {
+    "actual_controller_restarts_between": [
+      1814,
+      1819
+    ],
+    "devices_real_output_does_not_restart": true,
+    "actual_physical_pause_at": 1815,
+    "first_sensor_read_ring": [
+      1812,
+      1812
+    ],
+    "first_sensor_read_sound": [
+      1813,
+      1813
+    ],
+    "both_physically_reconnected_by": 1822,
+    "actual_new_link": "coupled-R15",
+    "same_physical_devices_readback": true,
+    "next_paired_frames": [
+      [
+        1825,
+        1826
+      ],
+      [
+        1837,
+        1838
+      ]
+    ],
+    "no_same_lesson_beat_0_replay": true,
+    "physically_independent_take_at": 1844
+  },
+  "missed_on_one_end": {
+    "actual_controller_restarts_between": [
+      1814,
+      1820
+    ],
+    "first_sound_effect_measured_after_control_drop": 1813,
+    "ring_second_play_already_physically_happened": 1825,
+    "sound_actual_disabled_until": 1831,
+    "cannot_keep_second_paired_window_after": 1828,
+    "physical_pause_does_not_erase_first_actual_paired_or_unpaired_ring_frame": true,
+    "canceled_from_beat": 2,
+    "next_coupled_lesson": 106,
+    "fresh_physical_readback_after_two_gen": [
+      1850,
+      1857
+    ],
+    "actual_three_pair_receipts": [
+      [
+        1858,
+        1859
+      ],
+      [
+        1870,
+        1871
+      ],
+      [
+        1882,
+        1883
+      ]
+    ],
+    "taken_at": 1888
+  }
+}

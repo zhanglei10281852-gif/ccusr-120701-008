@@ -31,3 +31,5 @@
 `couple(stage,{at,boot,revision,witness:"stage-seat"})` 在当前接点真稳定、同一总线且主机已退驱动时返回线路代与新盒的实体插接代对应关系。只有当前线盒能在本次接到同一台面，两个工作台节目内容及三拍有效性仍需分别实际读取和核对。
 
 实线盒以整毫秒台面刻度逐字节授予 UART。每字节实际占线是 max(原设备最小节拍, ceil((10×现场位时长µs+该接点单程传播µs)/1000)) 毫秒，字节间不可并用未满的台面刻度。由同代32位测试脉冲得到位时长和相对发脉冲的传播；门限与拥有者确认后仍需计发后实测释放。透过线盒的当前回包使用同一实测要求计算的字符节拍；直接接到老 Bus 时仍按原设备自身回包节拍。真实发送日志同时留线盒与主控采用的整刻度以供复核。
+
+node hardware/intermission.mjs ring 0 本机盘（或sound）是见证自身已经发出哪个物理拍的控制口。TCP JSON read；wire 需当前 boot/at/relay/witness=seated-contact；arm 同代当前实体 relay、lesson/beat/planned/data，advance 当前 boot/at 真实推进并物理发出，pause 当前实体及 physical-mute 只取消未播。本机重开保真正播出的16字节原件（0x4cd0、端/boot各u8、lesson u16、beat/data u8、物理时标u32、CRC32 LE），丢本地计划与接线，再绑定当前实线。classroom-intermission.json 给两个真后继场景和独立双台接件条件。此板不替目标项目裁决窗口、真实新课或旧课继续。
