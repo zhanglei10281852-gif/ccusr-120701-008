@@ -32,4 +32,10 @@
 
 实线盒以整毫秒台面刻度逐字节授予 UART。每字节实际占线是 max(原设备最小节拍, ceil((10×现场位时长µs+该接点单程传播µs)/1000)) 毫秒，字节间不可并用未满的台面刻度。由同代32位测试脉冲得到位时长和相对发脉冲的传播；门限与拥有者确认后仍需计发后实测释放。透过线盒的当前回包使用同一实测要求计算的字符节拍；直接接到老 Bus 时仍按原设备自身回包节拍。真实发送日志同时留线盒与主控采用的整刻度以供复核。
 
-node hardware/intermission.mjs ring 0 本机盘（或sound）是见证自身已经发出哪个物理拍的控制口。TCP JSON read；wire 需当前 boot/at/relay/witness=seated-contact；arm 同代当前实体 relay、lesson/beat/planned/data，advance 当前 boot/at 真实推进并物理发出，pause 当前实体及 physical-mute 只取消未播。本机重开保真正播出的16字节原件（0x4cd0、端/boot各u8、lesson u16、beat/data u8、物理时标u32、CRC32 LE），丢本地计划与接线，再绑定当前实线。classroom-intermission.json 给两个真后继场景和独立双台接件条件。此板不替目标项目裁决窗口、真实新课或旧课继续。
+node hardware/intermission.mjs ring 0 本机盘 设备读回盘（或sound）是见证自身已经发出哪个物理拍的控制口。TCP JSON read；wire 需当前 boot/at/relay/witness=seated-contact；arm 同代当前实体 relay、lesson/beat/planned/deviceBoot/deviceRev，advance 当前 boot/at 真实推进并物理发出，pause 当前实体及 physical-mute 只取消未播。本机重开保真正播出的16字节原件（0x4cd0、端/boot各u8、lesson u16、beat/data u8、物理时标u32、CRC32 LE），丢本地计划与接线，再绑定当前实线。classroom-intermission.json 给两个真后继场景和独立双台接件条件。此板不替目标项目裁决窗口、真实新课或旧课继续。
+
+拍间课次的0x4cd0原件本身不是旧 paired.mjs 的0x004c格式。旧播放器保持独立。同一课次跨实体接线代续拍时，由新受理端保存每拍真正产生的线路和设备代，按 classroom-intermission.json 的公开每拍窗口验证；禁止通过重编码旧格式令首拍看起来是在新线接入后才发生。任何推进到当前时刻的物理命令（包括 pause 和 wire）先兑现此刻以前已执行的拍，再处理未发的等待请求。
+
+物理拍板最后参数为当前总线端点的实际读回盘格式 `{station, boot, rev, values, at}`，由独立总线设备的实际查询落盘。每次实际触发原则上从该盘取当前事件时已采用的设备内容；尝试给 arm 填其他理想音值不会改变实际发拍。
+
+独立实物接件 `node compat/intermission-dock.mjs receipt.json 环盘 声盘` 保留每拍真实线路归属，receipt 给 lesson 和 received（两个端的数组，每项实际 relay 和 hex）。它会从当前各实体盘精确核原件，不裁决是否合课，历史单侧实片可按实物数量分别回查。
