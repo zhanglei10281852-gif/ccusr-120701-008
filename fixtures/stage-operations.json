@@ -1,0 +1,159 @@
+[
+  {
+    "op": "send",
+    "args": [
+      "ring",
+      0,
+      "a101110805060708090a0b0cb1",
+      39
+    ],
+    "device": "bus"
+  },
+  {
+    "op": "send",
+    "args": [
+      "ring",
+      39,
+      "a1011200b2",
+      54
+    ],
+    "device": "bus"
+  },
+  {
+    "op": "read",
+    "args": [
+      103
+    ],
+    "device": "bus"
+  },
+  {
+    "op": "state",
+    "args": [
+      "ring",
+      103
+    ],
+    "device": "bus"
+  },
+  {
+    "op": "send",
+    "args": [
+      "sound",
+      140,
+      "b2022107080306090c0f121518a17f",
+      170
+    ],
+    "device": "bus"
+  },
+  {
+    "op": "read",
+    "args": [
+      193
+    ],
+    "device": "bus"
+  },
+  {
+    "op": "send",
+    "args": [
+      "sound",
+      193,
+      "b202220800ba68",
+      207
+    ],
+    "device": "bus"
+  },
+  {
+    "op": "read",
+    "args": [
+      246
+    ],
+    "device": "bus"
+  },
+  {
+    "op": "state",
+    "args": [
+      "sound",
+      246
+    ],
+    "device": "bus"
+  },
+  {
+    "op": "move",
+    "args": [
+      {
+        "at": 250,
+        "jack": "west",
+        "contact": "seated"
+      }
+    ],
+    "device": "stage"
+  },
+  {
+    "op": "trim",
+    "args": [
+      {
+        "at": 251,
+        "station": "ring",
+        "route": "cross",
+        "boot": 1,
+        "rev": 1
+      }
+    ],
+    "device": "stage"
+  },
+  {
+    "op": "trim",
+    "args": [
+      {
+        "at": 251,
+        "station": "sound",
+        "route": "straight",
+        "boot": 1,
+        "rev": 1
+      }
+    ],
+    "device": "stage"
+  },
+  {
+    "op": "anchor",
+    "args": [
+      {
+        "at": 252,
+        "station": "ring"
+      }
+    ],
+    "device": "stage"
+  },
+  {
+    "op": "anchor",
+    "args": [
+      {
+        "at": 252,
+        "station": "sound"
+      }
+    ],
+    "device": "stage"
+  },
+  {
+    "op": "pulse",
+    "args": [
+      {
+        "at": 254,
+        "lesson": 55,
+        "beats": 3
+      }
+    ],
+    "device": "stage"
+  },
+  {
+    "op": "hostPowerLoss",
+    "args": [
+      282
+    ],
+    "device": "stage"
+  },
+  {
+    "op": "read",
+    "args": [],
+    "device": "stage"
+  }
+]

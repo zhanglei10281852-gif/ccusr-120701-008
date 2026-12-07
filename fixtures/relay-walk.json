@@ -1,0 +1,86 @@
+{
+  "minimum_diff_half_mV": 240,
+  "byte_bits": 10,
+  "measured_full_group_bits": 32,
+  "jacks": {
+    "splice-R": {
+      "settle": 12,
+      "common_mV": 650,
+      "stageJack": "east",
+      "ring": {
+        "polarity": "straight",
+        "voltage_mV": 420,
+        "latency_us": 113,
+        "bit_us": 210,
+        "release_extra_ms": 4
+      },
+      "sound": {
+        "polarity": "cross",
+        "voltage_mV": 338,
+        "latency_us": 180,
+        "bit_us": 109,
+        "release_extra_ms": 1
+      }
+    },
+    "splice-L": {
+      "settle": 11,
+      "common_mV": 700,
+      "stageJack": "west",
+      "ring": {
+        "polarity": "cross",
+        "voltage_mV": 335,
+        "latency_us": 147,
+        "bit_us": 216,
+        "release_extra_ms": 2
+      },
+      "sound": {
+        "polarity": "cross",
+        "voltage_mV": 301,
+        "latency_us": 239,
+        "bit_us": 108,
+        "release_extra_ms": 2
+      }
+    }
+  },
+  "handover": {
+    "previous_lesson": 55,
+    "existing_classic_receipt": {
+      "device": "ring",
+      "boot": 1,
+      "rev": 1,
+      "values": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "actual_wire_switches": [
+      {
+        "jack": "splice-L",
+        "at": 1320
+      },
+      {
+        "jack": "splice-R",
+        "at": 1360
+      }
+    ],
+    "attempted_new_sound": [
+      71,
+      73,
+      75,
+      77
+    ],
+    "first_driver_until": 1344,
+    "next_window_ms": [
+      1380,
+      1490
+    ],
+    "next_relay_stage_jack": "east",
+    "next_lesson": 71,
+    "scope_new_three_beats": [
+      0,
+      3
+    ]
+  }
+}

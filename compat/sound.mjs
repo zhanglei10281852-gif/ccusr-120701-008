@@ -1,0 +1,3 @@
+import fs from 'node:fs';import {pathToFileURL} from 'node:url';import {parse} from '../hardware/bus.mjs';
+export function sound({accepted,readback}){const a=parse(Buffer.from(accepted,'hex')),b=parse(Buffer.from(readback,'hex'));if(a.addr!==2||b.addr!==2||a.op!==0xa1||b.op!==0xa2||a.data[2]!==1||a.data[0]!==b.data[0]||a.data[1]!==b.data[1]||b.data[2]!==0)throw Error('not applied');return {boot:b.data[0],revision:b.data[1],values:b.data.slice(3)};}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)console.log(JSON.stringify(sound(JSON.parse(fs.readFileSync(process.argv[2],'utf8')))));

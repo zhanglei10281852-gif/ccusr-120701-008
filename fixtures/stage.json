@@ -1,0 +1,31 @@
+{
+  "sensors": {
+    "ring": {
+      "code": 1,
+      "origin": 65530,
+      "drift": 2,
+      "delayGood": 3,
+      "delayWrong": 13
+    },
+    "sound": {
+      "code": 2,
+      "origin": 65518,
+      "drift": 3,
+      "delayGood": 4,
+      "delayWrong": 16
+    }
+  },
+  "jacks": {
+    "east": {
+      "ring": "straight",
+      "sound": "cross"
+    },
+    "west": {
+      "ring": "cross",
+      "sound": "straight"
+    }
+  },
+  "pairedPulsePeriod": 12,
+  "maxSkew": 3,
+  "minimumBeats": 3
+}

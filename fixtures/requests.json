@@ -1,0 +1,44 @@
+[
+  {
+    "class": "ring-demo",
+    "station": "ring",
+    "values": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "arrive": 0,
+    "base": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "class": "sound-demo",
+    "station": "sound",
+    "values": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24
+    ],
+    "arrive": 0,
+    "base": [
+      2,
+      4,
+      6,
+      8
+    ]
+  }
+]
