@@ -24,15 +24,19 @@ export class LineRelay {
   send({station,at,hex,release,revision}){
     this.advance(at);const j=this.config.jacks[this.connector],p=j?.[station],h=this.driver;
     if(!p||!h||h.station!==station||revision!==this.revision||h.revision!==revision||at<h.from||at>=h.until||typeof hex!=='string'||!/^(?:[0-9a-f]{2})+$/i.test(hex))throw Error('no current physical connection');
-    const serialDuration=this.bus.byte(station)*(hex.length/2),end=at+serialDuration;
+    // The host UART grants only complete bench ticks per character. Measured wire time plus
+    // propagation occupies this many ticks; inside each tick the line still has the real bit edges.
+    const physicalByteTicks=Math.ceil((this.config.byte_bits*p.bit_us+p.latency_us)/1000);
+    const byteTicks=Math.max(this.bus.byte(station),physicalByteTicks);
+    const serialDuration=byteTicks*(hex.length/2),end=at+serialDuration;
     const measuredRelease=release+p.release_extra_ms,recoveredAt=measuredRelease+this.bus.cfg.hostRelease;
-    this.events.push({what:'tx',station,at,revision,end,measuredRelease,recoveredAt});
+    this.events.push({what:'tx',station,at,revision,end,measuredRelease,recoveredAt,wireByteTicks:physicalByteTicks,hostByteTicks:byteTicks});
     if(h.drive!==p.polarity||p.voltage_mV<this.config.minimum_diff_half_mV||end>h.until){
-      const physical=h.drive===p.polarity&&p.voltage_mV>=this.config.minimum_diff_half_mV?Math.max(0,Math.floor((h.until-at)/this.bus.byte(station))):0;
+      const physical=h.drive===p.polarity&&p.voltage_mV>=this.config.minimum_diff_half_mV?Math.max(0,Math.floor((h.until-at)/byteTicks)):0;
       this.events.push({what:'electrical-fault',at,station,revision,start:at,end,physical});return {end,attempted:hex.length/2,physical};
     }
     const prior=new Set(this.bus.received);
-    const rawFromBus=this.bus.send(station,at,hex,measuredRelease);
+    const rawFromBus=this.bus.send(station,at,hex,measuredRelease,byteTicks);
     for(const entry of this.bus.received)if(!prior.has(entry))this.emitted.set(entry,{revision:h.revision,boot:h.boot});
     return {...rawFromBus,measuredRelease,revision,boot:this.boot};
   }

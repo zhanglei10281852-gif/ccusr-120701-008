@@ -28,8 +28,6 @@
 
 `hardware/line-relay.mjs` 中 `LineRelay(bus, config)` 与原来的合课 Stage 可操作同一对 Bus 设备。move(`{at,jack,witness:"locked-contact"}`) 是物理插接并增加代；measure(`{at,station,drive}`) 返回当前独立模拟表 p/n 电压 mV 和32位测试音的实际首尾边沿 µs，带当前线路代和实际探测方向。符号是否应翻及物理差分足够是输出判断，模拟器不替控制程序出预算。稳定前台面仍有接触但差分太低；两个方向由实际设备测，不能把旧线路标定挪到新线路。enable(`{at,station,boot,revision,drive,until}`) 给一个真实驱动端占用，其他设备不能同时驱动。send(`{station,at,hex,release,revision}`) 用户选的 release 是发命令时刻，实际收发切换滞后仍须加当地该接点的实测延迟，且与原 Bus 的转入接收开销共同生效。回包由原启用端实际发送，read(at) 回分片以及其产生和收到时的实体接线代。临时占用到期时可只移入前缀，底层不会修改完整目标内容。disable(`{at,witness:"driver-disabled"}`) 等真线路空闲；powerLoss(at) 清主机驱动，原端点真正已生效值与既往实测历史仍在。`relay-walk.json` 给低压台架真实接头响应和后继新节拍实物，旧播放器和合课独立契约同时适用。
 
-## 差分线路替身
-
-`hardware/line-relay.mjs` 中 `LineRelay(bus, config)` 与原来的合课 Stage 可操作同一对 Bus 设备。move(`{at,jack,witness:"locked-contact"}`) 是物理插接并增加代；measure(`{at,station,drive}`) 返回当前独立模拟表 p/n 电压 mV 和32位测试音的实际首尾边沿 µs，带当前线路代和实际探测方向。符号是否应翻及物理差分足够是输出判断，模拟器不替控制程序出预算。稳定前台面仍有接触但差分太低；两个方向由实际设备测，不能把旧线路标定挪到新线路。enable(`{at,station,boot,revision,drive,until}`) 给一个真实驱动端占用，其他设备不能同时驱动。send(`{station,at,hex,release,revision}`) 用户选的 release 是发命令时刻，实际收发切换滞后仍须加当地该接点的实测延迟，且与原 Bus 的转入接收开销共同生效。回包由原启用端实际发送，read(at) 回分片以及其产生和收到时的实体接线代。临时占用到期时可只移入前缀，底层不会修改完整目标内容。disable(`{at,witness:"driver-disabled"}`) 等真线路空闲；powerLoss(at) 清主机驱动，原端点真正已生效值与既往实测历史仍在。`relay-walk.json` 给低压台架真实接头响应和后继新节拍实物，旧播放器和合课独立契约同时适用。
-
 `couple(stage,{at,boot,revision,witness:"stage-seat"})` 在当前接点真稳定、同一总线且主机已退驱动时返回线路代与新盒的实体插接代对应关系。只有当前线盒能在本次接到同一台面，两个工作台节目内容及三拍有效性仍需分别实际读取和核对。
+
+实线盒以整毫秒台面刻度逐字节授予 UART。每字节实际占线是 max(原设备最小节拍, ceil((10×现场位时长µs+该接点单程传播µs)/1000)) 毫秒，字节间不可并用未满的台面刻度。由同代32位测试脉冲得到位时长和相对发脉冲的传播；门限与拥有者确认后仍需计发后实测释放。旧设备自身发回字节仍用各自回包节拍。真实发送日志同时留线盒与主控采用的整刻度以供复核。
