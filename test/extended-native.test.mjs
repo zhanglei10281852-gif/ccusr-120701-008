@@ -76,7 +76,7 @@ test('现场位时长同时约束慢线的命令和返回',()=>{
  const slot=Math.ceil(((m.lastEdge_us-m.firstEdge_us)/32*10+(m.firstEdge_us-m.at*1000))/1000);
  assert.equal(slot,5);
  relay.enable({at:1140,station:'ring',...r,drive:'straight',until:1240});
- const tx=relay.send({station:'ring',at:1140,hex:ringQuery,release:1157,revision:r.revision});
+ const tx=relay.send({station:'ring',at:1140,hex:ringQuery,release:1161,revision:r.revision});
  assert.equal(tx.end,1165);
  assert.equal(relay.read(1230).chunks[0].at,1184);
 });
